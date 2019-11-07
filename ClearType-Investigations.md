@@ -81,7 +81,7 @@ The 6 possible values from left to right are `0`, `50`, `100`, `200`, `300`, `40
 
 # TextContrastLevel
 
-There is a registry key I didn't mention, called `TextContrastLevel`, accepting values `0` through `6` where larger values supposedly cause text to be rendered with a wider "stem".  [MS documentation](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/cleartype-registry-settings) says the default value is 1, but I only ever noticed it with a value of 0 or 2, and I am not quite sure what caused these to be set.  I believe this is another obsolete registry key.
+There is a registry key I didn't mention, called `TextContrastLevel`, accepting values `0` through `6` where larger values supposedly cause text to be rendered with a wider "stem".  [MS documentation](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/cleartype-registry-settings) says the default value is 1, but I only ever noticed it with a value of `0` or `2`, and I am not quite sure what caused these to be set.  I believe this is another obsolete registry key.
 
 # Turning off text antialiasing altogether
 
