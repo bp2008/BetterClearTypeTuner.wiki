@@ -68,7 +68,7 @@ This page is another contrast control, intended to affect lightness of text when
 It controls the value of the registry key:  
 `HKEY_CURRENT_USER\Control Panel\Desktop` > `EnhancedContrastLevel`
 
-The 6 possible values from left to right are `0`, `50`, `100`, `200`, `300`, `400`.
+The 6 possible values from left to right are `0`, `50`, `100`, `200`, `300`, `400`.  The default value is `50`.
 
 ## (5/5) GrayscaleEnhancedContrastLevel (APPARENTLY NON-FUNCTIONAL)
 
@@ -77,7 +77,7 @@ This page is another contrast control, intended to affect lightness of text when
 It controls the value of the registry key:  
 `HKEY_CURRENT_USER\Control Panel\Desktop` > `GrayscaleEnhancedContrastLevel`
 
-The 6 possible values from left to right are `0`, `50`, `100`, `200`, `300`, `400`.
+The 6 possible values from left to right are `0`, `50`, `100`, `200`, `300`, `400`.  The default value is `100`.
 
 # TextContrastLevel
 
