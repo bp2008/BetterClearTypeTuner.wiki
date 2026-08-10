@@ -67,9 +67,11 @@ Although you can enter any number from `0` to `100` there appears to only be 3 d
 
 As of 2026-08-09, it affects text rendering in Firefox 153.0.3 on Windows 11 25H2.  In Firefox, ClearType settings can be overridden via `about:config` (filter by `cleartype`).
 
-## (4/5) EnhancedContrastLevel (APPARENTLY NON-FUNCTIONAL)
+## (4/5) EnhancedContrastLevel - Affects DirectWrite / WPF apps.  Firefox is affected.
 
-This page is another contrast control, intended to affect lightness of text when using **color** subpixel antialiasing.
+(prior to 2026-08-10, EnhancedContrastLevel was marked APPARENTLY NON-FUNCTIONAL)
+
+This page is another contrast control, affecting lightness of text when using **color** subpixel antialiasing.
 
 It controls the value of the registry key:  
 `HKEY_CURRENT_USER\Control Panel\Desktop` > `EnhancedContrastLevel`
