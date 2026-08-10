@@ -50,9 +50,11 @@ This page also appears to set two additional registry values, but it appears to 
   -  `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `GammaLevel` -> `2200`
   - `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `GammaLevel` -> `2200`
 
-## (3/5) ClearType Level (APPARENTLY NON-FUNCTIONAL)
+## (3/5) ClearType Level - Affects DirectWrite / WPF apps.  Firefox can be affected.
 
-It seems the intent of this page was to control the intensity of the colors used in subpixel antialiasing.
+(prior to 2026-08-09, ClearType Level was marked APPARENTLY NON-FUNCTIONAL)
+
+This page/setting controls the intensity of the colors used in subpixel antialiasing.
 
 * Left Option (strong color edges for antialiasing)
   -  `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `ClearTypeLevel` -> `100`
@@ -60,6 +62,10 @@ It seems the intent of this page was to control the intensity of the colors used
   -  `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `ClearTypeLevel` -> `50`
 * Right Option (grayscale edges for antialiasing)
   -  `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `ClearTypeLevel` -> `0`
+
+Although you can enter any number from `0` to `100` there appears to only be 3 distinct modes for this setting.  One of the 3 modes appears to be selected based on how close your value is to `0`, `50`, or `100`.
+
+As of 2026-08-09, it affects text rendering in Firefox 153.0.3 on Windows 11 25H2 on one of my computers.  But on a different computer, Firefox just uses grayscale text antialiasing and I can't figure out why.  So, your mileage may vary with this setting.
 
 ## (4/5) EnhancedContrastLevel (APPARENTLY NON-FUNCTIONAL)
 
