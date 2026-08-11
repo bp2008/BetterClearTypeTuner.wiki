@@ -1,14 +1,16 @@
-For the development of this application, I needed to analyze the inner workings (hah, "workings") of the ClearType Tuner that is built in to Windows (Win10 1903). It is a real mess. Here are details of my findings.
+For the development of this application, I needed to analyze the inner workings of the ClearType Tuner that is built in to Windows (Win10 1903) and later.  It is a real mess.  Here are details of my findings.
+
+UPDATED 2026-08-11: I've tried to update the document below with recent findings, mostly fixing the description of settings I believed to be obsolete.
 
 # Bore me with the details
 
-The ClearType tuner built in to Windows has many pages, each controlling one or more registry keys.  Many of the registry keys have no apparent effect on Windows' text rendering.  Probably they once did work, but not anymore.
+The ClearType tuner built in to Windows has many pages, each controlling one or more registry keys and calling some Windows APIs to set other values.  Many of the registry keys have no apparent effect on Windows' text rendering because there are many different ways text can be rendered, and some of the settings affect one rendering method but not others.
 
 In the following sections, I describe the effects each control appeared to have on the Windows Registry.
 
 ## Turn on ClearType
 
-First, you are given a checkbox "Turn on ClearType".  If you disable ClearType, **none** of the other settings appear to affect text rendering (until you turn ClearType back on).
+First, you are given a checkbox "Turn on ClearType".  If you disable ClearType, some settings such as "ClearType Level" may have no effect.
 
 When ClearType is **enabled**, you get **RGB or BGR subpixel antialiasing**:  
 `HKEY_CURRENT_USER\Control Panel\Desktop` > `FontSmoothingType` -> `2`
@@ -35,6 +37,8 @@ If you choose the wrong type of antialiasing here, you may notice increased red 
   -  `HKEY_CURRENT_USER\Control Panel\Desktop` > `FontSmoothingOrientation` -> `0`
   -  `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `PixelStructure` -> `2`
   - `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Avalon.Graphics\DISPLAY1` > `PixelStructure` -> `2`
+
+Note: `Avalon.Graphics` keys in `HKEY_LOCAL_MACHINE` are overridden at runtime by `Avalon.Graphics` keys in `HKEY_CURRENT_USER`.  It is believed to be unnecessary to have the keys defined in `HKEY_LOCAL_MACHINE` as long as they are defined for your current user.
 
 ## (2/5) Gamma
 
@@ -67,7 +71,7 @@ Although you can enter any number from `0` to `100` there appears to only be 3 d
 
 As of 2026-08-09, it affects text rendering in Firefox 153.0.3 on Windows 11 25H2.  In Firefox, ClearType settings can be overridden via `about:config` (filter by `cleartype`).
 
-## (4/5) EnhancedContrastLevel - Affects DirectWrite / WPF apps.  Firefox is affected.
+## (4/5) EnhancedContrastLevel - Affects DirectWrite / WPF apps.  Firefox is not affected though in my tests.
 
 (prior to 2026-08-10, EnhancedContrastLevel was marked APPARENTLY NON-FUNCTIONAL)
 
@@ -78,7 +82,9 @@ It controls the value of the registry key:
 
 The 6 possible values from left to right, top to bottom, are `0`, `50`, `100`, `200`, `300`, `400`.  The default value is `50`.
 
-## (5/5) GrayscaleEnhancedContrastLevel (APPARENTLY NON-FUNCTIONAL)
+## (5/5) GrayscaleEnhancedContrastLevel - Affects several modern apps that explicitly chose to render in grayscale.  Windows Settings app is one.
+
+(prior to 2026-08-11, GrayscaleEnhancedContrastLevel was marked APPARENTLY NON-FUNCTIONAL)
 
 This page is another contrast control, intended to affect lightness of text when using **grayscale** subpixel antialiasing.
 
@@ -89,7 +95,7 @@ The 6 possible values from left to right, top to bottom, are `0`, `50`, `100`, `
 
 # TextContrastLevel
 
-There is a registry key I didn't mention, called `TextContrastLevel`, accepting values `0` through `6` where larger values supposedly cause text to be rendered with a wider "stem".  [MS documentation](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/cleartype-registry-settings) says the default value is 1, but I only ever noticed it with a value of `0` or `2`, and I am not quite sure what caused these to be set.  I believe this is another obsolete registry key.
+There is a registry key I didn't mention, called `TextContrastLevel`, accepting values `0` through `6` where larger values supposedly cause text to be rendered with a wider "stem".  [MS documentation](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/cleartype-registry-settings) says the default value is 1, but in my initial testing routine I only ever noticed it with a value of `0` or `2`, and I am not quite sure what caused these to be set.  AI says it was used in WPF 3.5 which is obsolete.
 
 # Turning off text antialiasing altogether
 
