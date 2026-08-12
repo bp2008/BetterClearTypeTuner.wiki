@@ -115,9 +115,9 @@ Disabled: `HKEY_CURRENT_USER\Control Panel\Desktop` > `FontSmoothing` -> `0`
 
 There are three places where font rendering settings are located in the registry.
 
-The actually-functional registry keys appear to be in `HKEY_CURRENT_USER\Control Panel\Desktop`.
+Some actually-functional registry keys appear to be in `HKEY_CURRENT_USER\Control Panel\Desktop`.  I think these might be for GDI-based rendering.
 
-Additional registry keys which had no apparent effect are here:
+Additional registry keys which had no apparent effect in my testing in 2019 are here:
 
 `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Avalon.Graphics`
 
@@ -125,4 +125,6 @@ Some of the keys from above are copied into:
 
 `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Avalon.Graphics`
 
-As far as I know, the monitor-specific nature of these registry keys never mattered, and everything always just used the settings of the primary display.  It is possible that some applications read from these older locations to determine font rendering settings.
+These are actually for DirectWrite-based text rendering.
+
+As far as I know, the monitor-specific nature of these registry keys never mattered, and everything always just used the settings of the primary display.  This still holds true in 2026 on Win11 25H2.  It is possible that some applications read from the different monitor keys and use them as originally intended, but I'm not aware of any.
